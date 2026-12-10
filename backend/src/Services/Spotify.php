@@ -717,7 +717,9 @@ final class Spotify
 
     private function redirectUri(): string
     {
-        return 'http://127.0.0.1:8080/api/spotify/callback';
+        $configured = trim(Database::env('SPOTIFY_REDIRECT_URI'));
+
+        return $configured !== '' ? $configured : 'http://127.0.0.1:8080/api/spotify/callback';
     }
 
     private function safeReturn(string $returnTo): string
